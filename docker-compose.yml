@@ -20,9 +20,7 @@ services:
       - app-net
 
   frontend:
-    build:Подтвердите, что вы человек:
-
-
+    build:
       context: ./docker/frontend
     volumes:
       - ./frontend:/app

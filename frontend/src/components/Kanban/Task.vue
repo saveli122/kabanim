@@ -1,11 +1,12 @@
 <template>
-  <div class="bg-white shadow rounded p-2 cursor-grab">
-    {{ task.title }}
+  <div class="bg-gray-700 p-3 rounded mb-2 shadow hover:bg-gray-600
+  transition cursor-pointer">
+    {{ task }}
   </div>
 </template>
 
 <script setup>
 defineProps({
-  task: Object
+  task: String
 })
 </script>
