@@ -1,27 +1,22 @@
-<template>
-
-</template>
-
 <script setup>
-//import Board from './components/Kanban/Board.vue'
-import axios from 'axios';
-
-axios.defaults.baseURL = "http://localhost:8080";
-axios.defaults.withCredentials = true;
-axios.defaults.withXSRFToken = true;
-axios.defaults.headers.common["Accept"] = "application/json";
-
-
-await axios.get("/sanctum/csrf-cookie");
-
-await axios.post('/api/login', { email:'demo@example.com', password:'Demo12345'});
-
-
-const me = await axios.get("/api/me");
-console.log(me.data);
-
-// Выход
-await axios.post("/api/logout");
-
-
+import KanbanBoard from './components/KanbanBoard.vue'
 </script>
+
+<template>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-badge"></div>
+        <div>Kanban</div>
+      </div>
+      <div class="header-actions">
+        <a class="btn-ghost" href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noreferrer">Документация Vue</a>
+        <a class="btn-ghost" href="https://laravel.com/docs" target="_blank" rel="noreferrer">Документация Laravel</a>
+      </div>
+    </header>
+
+    <main class="board-wrap">
+      <KanbanBoard :board-id="1" />
+    </main>
+  </div>
+</template>
