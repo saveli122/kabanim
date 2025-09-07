@@ -103,7 +103,7 @@ async function addTask(newTitle: string, description = '') {
   if (!newTitle) return
   const col = findCurrentColumn()
   const pos = (col.tasks?.length || 0) + 1
-  const tempId = Math.random()
+  const tempId = Math.random();
 
   const optimistic = {
     id: tempId,
