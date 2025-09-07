@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { updateTask, deleteTask, moveTask } from '../api'
+import { updateTask, deleteTask, moveTask } from '../api.js'
 import EditableText from './EditableText.vue'
 
 const props = defineProps({
@@ -65,7 +65,7 @@ async function saveTitle () {
   const idx = col.tasks.findIndex(t => t.id === props.task.id)
   if (idx === -1) return cancelTitle()
 
-  // оптимистично обновляем элемент массива (без мутации пропа)
+  // оптимистично обновляем элемент массива (без мутации попа)
   const before = col.tasks[idx]
   const patched = { ...before, title: newTitle }
   col.tasks.splice(idx, 1, patched)
