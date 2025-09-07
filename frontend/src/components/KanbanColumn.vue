@@ -1,14 +1,14 @@
-<script setup>
-import { ref } from 'vue'
+<script setup lang="ts">
+import {ref} from 'vue'
 import Draggable from 'vuedraggable'
-import { createTask, updateColumn, deleteColumn as apiDeleteColumn, moveTask } from '../api.js'
+import {createTask, updateColumn, deleteColumn as apiDeleteColumn, moveTask} from '../api.js'
 import TaskCard from './TaskCard.vue'
 import AddItem from './AddItem.vue'
 import EditableText from './EditableText.vue'
 
 const props = defineProps({
-  column: { type: Object, required: true },
-  allColumns: { type: Array, default: () => [] }
+  column: {type: Object, required: true},
+  allColumns: {type: Array, default: () => []}
 })
 
 const editing = ref(false)
@@ -64,6 +64,7 @@ function cancelEdit() {
   editing.value = false
   title.value = props.column.name
 }
+
 async function saveTitle() {
   const newName = title.value?.trim()
   if (!newName || newName === props.column.name) return cancelEdit()
@@ -74,7 +75,7 @@ async function saveTitle() {
   editing.value = false
 
   try {
-    await updateColumn(col.id, { name: newName })
+    await updateColumn(col.id, {name: newName})
   } catch (e) {
     col.name = before
     title.value = before
@@ -98,7 +99,7 @@ async function removeColumn() {
 }
 
 /* ===== добавление задачи (оптимистично) ===== */
-async function addTask(newTitle, description = '') {
+async function addTask(newTitle: string, description = '') {
   if (!newTitle) return
   const col = findCurrentColumn()
   const pos = (col.tasks?.length || 0) + 1
@@ -119,7 +120,7 @@ async function addTask(newTitle, description = '') {
     const created = await createTask(col.id, newTitle, description, pos)
     const data = created?.id ? created : (created?.data || created)
     const i = col.tasks.findIndex(t => t.id === tempId)
-    if (i !== -1) col.tasks.splice(i, 1, { ...optimistic, ...data })
+    if (i !== -1) col.tasks.splice(i, 1, {...optimistic, ...data})
   } catch (e) {
     col.tasks = col.tasks.filter(t => t.id !== tempId)
     alert('Не удалось создать задачу')
@@ -146,18 +147,18 @@ async function addTask(newTitle, description = '') {
 
     <!-- DnD-список задач -->
     <Draggable handle=".card-title"
-        class="tasks droppable"
-        :list="column.tasks"
-        item-key="id"
-        group="tasks"                <!-- разрешаем перенос между колонками -->
-    :animation="150"
-    ghost-class="drag-ghost"
-    chosen-class="drag-chosen"
-    @change="onTasksChange"
+               class="tasks droppable"
+               :list="column.tasks"
+               item-key="id"
+               group="tasks"
+               :animation="150"
+               ghost-class="drag-ghost"
+               chosen-class="drag-chosen"
+               @change="onTasksChange"
     >
-    <template #item="{ element }">
-      <TaskCard :task="element" :all-columns="allColumns" />
-    </template>
+      <template #item="{ element }">
+        <TaskCard :task="element" :all-columns="allColumns"/>
+      </template>
     </Draggable>
 
     <div class="card">
