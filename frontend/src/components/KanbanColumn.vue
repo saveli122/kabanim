@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import Draggable from 'vuedraggable'
-import { createTask, updateColumn, deleteColumn as apiDeleteColumn, moveTask } from '../api'
+import { createTask, updateColumn, deleteColumn as apiDeleteColumn, moveTask } from '../api.js'
 import TaskCard from './TaskCard.vue'
 import AddItem from './AddItem.vue'
 import EditableText from './EditableText.vue'

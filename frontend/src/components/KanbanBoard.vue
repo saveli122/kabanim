@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { getBoardFull, createColumn } from '../api'
+import { login, getBoardFull, createColumn } from '../api.js'
 import KanbanColumn from './KanbanColumn.vue'
 import AddItem from './AddItem.vue'
 
@@ -8,7 +8,6 @@ const props = defineProps({ boardId: { type: Number, required: true } })
 
 const loading = ref(true)
 const error = ref('')
-// Дадим безопасное начальное значение, чтобы не упасть до первой загрузки
 const board = ref({ id: props.boardId, columns: [] })
 
 async function load() {
@@ -27,13 +26,13 @@ async function addColumn(name) {
   if (!name) return
   const pos = (board.value?.columns?.length || 0) + 1
 
-  //  Оптимистично добавляем колонку в UI (без load())
+  // Оптимистично добавляем колонку в UI (без load())
   const tempId = Math.random()
   const newCol = { id: tempId, name, position: pos, tasks: [] }
   board.value.columns = [...board.value.columns, newCol]
 
   try {
-    const created = await createColumn(props.boardId, name, pos) // axios → api.js
+    const created = await createColumn(props.boardId, name, pos) // axios → api.ts
     // если API вернул объект колонки — подменим id
     const realId = created?.id ?? created?.data?.id
     if (realId) {
@@ -46,8 +45,11 @@ async function addColumn(name) {
     alert('Не удалось создать колонку')
   }
 }
-
-onMounted(load)
+onMounted(async () => {
+  //todo Обработать логин
+  await login('tst@tst.com', '123123')
+  await load()
+})
 </script>
 
 <template>
@@ -55,7 +57,6 @@ onMounted(load)
   <div v-else-if="error" class="helper">{{ error }}</div>
   <div v-else>
     <div class="board">
-      <!-- ❗ Убрали @changed="load" — больше не перезагружаем доску при каждом действии -->
       <KanbanColumn
                     v-for="col in board.columns"
                     :key="col.id"
@@ -63,7 +64,6 @@ onMounted(load)
                     :all-columns="board.columns"
                     @changed="load"
       />
-
       <div class="column">
         <h3 style="margin:0 0 8px 0">Новая колонка</h3>
         <AddItem

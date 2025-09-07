@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { updateTask, deleteTask, moveTask } from '../api'
+import { updateTask, deleteTask, moveTask } from '../api.js'
 import EditableText from './EditableText.vue'
 
 const props = defineProps({
